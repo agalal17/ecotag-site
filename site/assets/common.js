@@ -5,6 +5,7 @@ var SITE = {
   linkedin: 'https://www.linkedin.com/',
   menu: [
     ['index.html', 'Home'],
+    ['index.html#how', 'What we check'],
     ['index.html#brands', 'Brands'],
     ['index.html#make', 'Make a tag'],
     ['detectives.html', 'Label Detectives'],

@@ -112,18 +112,22 @@ function drawDetail(animate) {
 
 /* Categories */
 function drawCats() {
-  $('catBtns').innerHTML = CATS.map(function (c, i) {
-    return '<button type="button" class="catbtn lift" data-cat="' + i + '" aria-pressed="' + (state.cat === i) + '"><span class="ico">' + icon(c.name, 20) + '</span>' + c.name + '</button>';
-  }).join('');
+  if (!$('catBtns').firstChild) {
+    $('catBtns').innerHTML = CATS.map(function (c, i) {
+      return '<button type="button" class="cattile" data-cat="' + i + '" style="--d:' + (i * 0.08) + 's;--b:' + (i * 0.35) + 's">' +
+        '<span class="big">' + icon(c.name, 30) + '</span><span class="nm">' + c.name + '</span><span class="sh">' + c.short + '</span></button>';
+    }).join('');
+  }
+  $('catBtns').querySelectorAll('.cattile').forEach(function (b, i) { b.setAttribute('aria-pressed', state.cat === i); });
   var c = CATS[state.cat];
-  $('catPanel').innerHTML = '<div class="row pop" style="gap:28px"><div class="grow stack" style="gap:16px">' +
-    '<div style="display:flex;align-items:center;gap:14px"><span class="ico" style="width:60px;height:60px;border-radius:18px;background:#d9f5cf">' + icon(c.name, 32) + '</span><span><span style="display:block;font-size:32px;font-weight:900;line-height:1.1">' + c.name + '</span><span class="muted" style="font-weight:700;font-size:16px">' + c.short + '</span></span></div>' +
-    '<div class="grid-wide" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">' +
+  $('catPanel').innerHTML = '<div class="row catin" style="gap:28px"><div class="grow stack" style="gap:16px">' +
+    '<div style="display:flex;align-items:center;gap:14px"><span class="ico spinin" style="width:60px;height:60px;border-radius:18px;background:#d9f5cf">' + icon(c.name, 32) + '</span><span><span style="display:block;font-size:32px;font-weight:900;line-height:1.1">' + c.name + '</span><span class="muted" style="font-weight:700;font-size:16px">' + c.short + '</span></span></div>' +
+    '<div class="grid-wide stagger" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">' +
     '<div class="fact"><b>What it means</b><br><span class="muted" style="font-size:16px">' + c.what + '</span></div>' +
     '<div class="fact"><b>Why it matters</b><br><span class="muted" style="font-size:16px">' + c.why + '</span></div>' +
     '<div class="fact"><b>How we check</b><br><span class="muted" style="font-size:16px">' + c.check + '</span></div>' +
     '<div class="fact yellow"><b>Did you know?</b><br><span class="muted" style="font-size:16px">' + c.fact + '</span></div></div></div>' +
-    '<div class="side stack" style="gap:10px"><b style="font-size:17px">How each line is rated</b><span class="muted" style="font-size:14px;font-weight:700">Every line gets one of 3 ratings:</span>' +
+    '<div class="side stack rates" style="gap:10px"><b style="font-size:17px">How each line is rated</b><span class="muted" style="font-size:14px;font-weight:700">Every line gets one of 3 ratings:</span>' +
     '<div class="rate" style="background:#d9f5cf"><b>GOOD</b><span style="font-size:15px">' + c.g + '</span></div>' +
     '<div class="rate" style="background:#fff3c4"><b>MEDIUM</b><span style="font-size:15px">' + c.m + '</span></div>' +
     '<div class="rate" style="background:#ffe0e0"><b>HIGH IMPACT</b><span style="font-size:15px">' + c.h + '</span></div></div></div>';

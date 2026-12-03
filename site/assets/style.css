@@ -158,6 +158,33 @@ h3{font-size:22px}
 @keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 .pulse{animation:pulse 2.2s ease-in-out infinite}
+/* Home: shorter hero so "What we check" shows straight away */
+.hero.compact .inner{padding:48px 24px 96px;gap:12px}
+#how>.sec{padding-top:36px}
+/* What we check: animated category tiles */
+.cattiles{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.cattile{cursor:pointer;border:0;border-radius:24px;padding:18px 10px 16px;background:#fff;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;
+  animation:tileIn .6s cubic-bezier(.2,.8,.3,1.3) both;animation-delay:var(--d);transition:transform .25s,box-shadow .25s,background .25s}
+.cattile .big{width:66px;height:66px;border-radius:50%;background:#d6efff;display:flex;align-items:center;justify-content:center;animation:float 3.2s ease-in-out infinite;animation-delay:var(--b);transition:background .25s}
+.cattile .nm{font-weight:900;font-size:18px}
+.cattile .sh{font-size:13px;font-weight:700;color:var(--muted);line-height:1.3}
+.cattile:hover{transform:translateY(-5px);box-shadow:0 12px 26px rgba(18,50,74,.12)}
+.cattile:hover .big{animation:wiggle .5s ease-in-out}
+.cattile[aria-pressed="true"]{background:var(--grass);transform:translateY(-5px) scale(1.03);box-shadow:0 12px 26px rgba(47,125,58,.25)}
+.cattile[aria-pressed="true"] .big{background:#fff;animation:pulse 1.6s ease-in-out infinite}
+.cattile[aria-pressed="true"] .sh{color:var(--navy)}
+.catin{animation:pop .45s cubic-bezier(.2,.7,.2,1) both}
+.spinin{animation:spinIn .6s cubic-bezier(.2,.8,.3,1.3) both}
+.stagger>*{animation:up .5s cubic-bezier(.2,.7,.2,1) both}
+.stagger>*:nth-child(2){animation-delay:.08s}.stagger>*:nth-child(3){animation-delay:.16s}.stagger>*:nth-child(4){animation-delay:.24s}
+.rates .rate{animation:slideIn .5s cubic-bezier(.2,.7,.2,1) both}
+.rates .rate:nth-of-type(1){animation-delay:.15s}.rates .rate:nth-of-type(2){animation-delay:.25s}.rates .rate:nth-of-type(3){animation-delay:.35s}
+@keyframes tileIn{from{opacity:0;transform:translateY(24px) scale(.85)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes spinIn{from{opacity:0;transform:rotate(-90deg) scale(.4)}to{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+@media (max-width:900px){.cattiles{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:600px){.hero.compact .inner{padding:36px 20px 84px}.cattile .sh{display:none}.cattile .big{width:54px;height:54px}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
 @media (max-width:600px){.hero .inner{padding:60px 20px 110px}.nav{gap:4px 14px}.label{padding:14px}}
 

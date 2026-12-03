@@ -14,7 +14,7 @@
 <body>
 <header class="top" id="top"></header>
 
-<section class="hero">
+<section class="hero compact">
   <svg class="cloud c1" width="150" height="70" viewBox="0 0 150 70" aria-hidden="true"><path d="M30 64h92a24 24 0 0 0 0-48 34 34 0 0 0-64-4A26 26 0 0 0 30 64Z"/></svg>
   <svg class="cloud c2" width="110" height="52" viewBox="0 0 150 70" aria-hidden="true"><path d="M30 64h92a24 24 0 0 0 0-48 34 34 0 0 0-64-4A26 26 0 0 0 30 64Z"/></svg>
   <svg class="sun" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="#ffd95c"/></svg>
@@ -32,6 +32,16 @@
   <svg class="hills" height="120" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C240 10 480 10 720 60 C960 110 1200 100 1440 40 V120 H0 Z" fill="#b8eba6"/><path d="M0 95 C300 55 560 70 820 95 C1080 120 1260 90 1440 80 V120 H0 Z" fill="#8edb7a"/></svg>
 </section>
 
+<section id="how" class="bg-sky">
+  <div class="wrap sec stack">
+    <div class="up"><span class="eyebrow">The 6 things on every Eco Tag</span><h2>What we check</h2><span class="muted" style="font-weight:700">Tap a category to learn about it.</span></div>
+    <div id="catBtns" class="cattiles"></div>
+    <div id="catPanel" class="card" style="border-radius:30px;padding:30px"></div>
+    <div><b style="font-size:17px">The overall grade</b><br><span class="muted" style="font-weight:700">All 6 ratings add up to one score, which gives the grade from A to E.</span></div>
+    <div id="key" style="display:flex;flex-wrap:wrap;gap:10px"></div>
+  </div>
+</section>
+
 <section id="brands" class="wrap sec stack">
   <div class="row" style="justify-content:space-between;align-items:baseline"><h2>Brands</h2><span class="muted" style="font-weight:800;font-size:16px" id="count"></span></div>
   <div class="row" style="gap:8px;align-items:center">
@@ -42,16 +52,6 @@
   <div class="grid" id="brandGrid"></div>
   <div id="noBrands" class="card bg-sky" hidden style="font-weight:700">No brands found. Try another name or grade.</div>
   <div id="detail"></div>
-</section>
-
-<section id="how" class="bg-sky">
-  <div class="wrap sec stack">
-    <div><h2>What we check</h2><span class="muted" style="font-weight:700">Tap a category to learn about it.</span></div>
-    <div id="catBtns" style="display:flex;flex-wrap:wrap;gap:10px"></div>
-    <div id="catPanel" class="card" style="border-radius:30px;padding:30px"></div>
-    <div><b style="font-size:17px">The overall grade</b><br><span class="muted" style="font-weight:700">All 6 ratings add up to one score, which gives the grade from A to E.</span></div>
-    <div id="key" style="display:flex;flex-wrap:wrap;gap:10px"></div>
-  </div>
 </section>
 
 <section id="make" class="wrap sec stack">
