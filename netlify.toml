@@ -1,0 +1,10 @@
+# Tells Netlify where the website files and the article store code live.
+[build]
+  publish = "site"
+  functions = "netlify/functions"
+
+# Keep the admin page out of search engines.
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Label Detectives · Eco Tag</title>
+<meta name="description" content="Fun stories and missions about our clothes and our planet.">
+<link rel="canonical" href="https://www.ecotag.org.uk/detectives.html">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Nunito:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top" id="top"></header>
+
+<section class="hero small">
+  <svg class="cloud c2" width="130" height="60" viewBox="0 0 150 70" aria-hidden="true"><path d="M30 64h92a24 24 0 0 0 0-48 34 34 0 0 0-64-4A26 26 0 0 0 30 64Z"/></svg>
+  <div class="inner" style="align-items:flex-start;text-align:left;max-width:1160px">
+    <h1 class="up">Label Detectives</h1>
+    <p class="up" style="animation-delay:.1s">Fun stories and missions about our clothes and our planet. Can you crack the case?</p>
+  </div>
+  <svg class="hills" height="60" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C360 0 720 10 1080 40 C1260 55 1360 50 1440 30 V60 H0 Z" fill="#8edb7a"/></svg>
+</section>
+
+<main class="wrap sec stack" id="main">
+  <div id="tabs" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+  <div class="grid-wide" id="list" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))"></div>
+  <article class="read" id="reader" hidden></article>
+</main>
+
+<footer id="foot"></footer>
+<script src="assets/common.js"></script>
+<script>
+var posts = [], tab = 'All';
+function drawList() {
+  var tabs = ['All', 'Planet', 'People', 'Tips', 'News'];
+  document.getElementById('tabs').innerHTML = tabs.map(function (t) {
+    return '<button type="button" class="chip" data-tab="' + t + '" aria-pressed="' + (tab === t) + '">' + (t === 'All' ? 'All posts' : t) + '</button>';
+  }).join('');
+  var shown = posts.filter(function (p) { return tab === 'All' || p.tag === tab; });
+  document.getElementById('list').innerHTML = shown.length ? shown.map(function (p, i) { return postCard(p, i * 0.06); }).join('') :
+    '<div class="card bg-sky" style="font-weight:700">No posts here yet.</div>';
+}
+function show() {
+  var id = decodeURIComponent(location.hash.slice(1));
+  var i = -1; posts.forEach(function (p, k) { if (p.id === id) i = k; });
+  var reader = document.getElementById('reader');
+  document.getElementById('tabs').hidden = i >= 0;
+  document.getElementById('list').hidden = i >= 0;
+  reader.hidden = i < 0;
+  if (i < 0) { drawList(); return; }
+  var p = posts[i], prev = posts[(i - 1 + posts.length) % posts.length], next = posts[(i + 1) % posts.length];
+  var paras = String(p.body || '').split(/\n\s*\n/).map(function (t) { return t.trim(); }).filter(Boolean)
+    .map(function (t) { return '<p>' + esc(t).replace(/\n/g, '<br>') + '</p>'; }).join('');
+  reader.innerHTML = '<a class="btn ghost" href="detectives.html" style="align-self:flex-start">← All posts</a>' +
+    '<img class="cover pop" src="' + esc(coverOf(p)) + '" alt="" style="background:' + (TAG_TINT[p.tag] || '#d6efff') + '">' +
+    '<span class="eyebrow">' + esc(p.tag) + ' · ' + esc(p.mins || 2) + ' min read</span><h1 style="font-size:clamp(32px,5vw,44px);letter-spacing:-1px">' + esc(p.title) + '</h1>' + paras +
+    (p.tip ? '<div class="card bg-mint" style="border-radius:20px"><b>Try this</b><br><span style="font-size:17px;color:#24415a">' + esc(p.tip) + '</span></div>' : '') +
+    '<div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:18px">' +
+    '<a class="btn lift" style="background:#e3f4ff" href="#' + encodeURIComponent(prev.id) + '">← ' + esc(prev.title) + '</a>' +
+    '<a class="btn lift" href="#' + encodeURIComponent(next.id) + '">' + esc(next.title) + ' →</a></div>';
+  document.title = p.title + ' · Label Detectives';
+  window.scrollTo({ top: 0 });
+}
+document.addEventListener('click', function (e) {
+  var t = e.target.closest('[data-tab]'); if (!t) return; tab = t.dataset.tab; drawList();
+});
+window.addEventListener('hashchange', show);
+loadArticles(false).then(function (list) { posts = list; show(); });
+</script>
+</body>
+</html>

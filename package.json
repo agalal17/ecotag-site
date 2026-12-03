@@ -1,0 +1,8 @@
+{
+  "name": "ecotag-website",
+  "private": true,
+  "description": "Eco Tag website",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}

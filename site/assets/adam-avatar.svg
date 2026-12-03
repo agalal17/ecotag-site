@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <clipPath id="c"><circle cx="256" cy="256" r="248"/></clipPath>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#e3f4ff"/></linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8fd2"/><stop offset="1" stop-color="#2a6fb0"/></linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fd3ff"/><stop offset="0.5" stop-color="#2b8cf0"/><stop offset="1" stop-color="#1747b8"/></linearGradient>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="512" height="512" fill="#ffffff"/>
+    <!-- body / orange polo -->
+    <path d="M96 512 C100 430 150 392 214 380 L298 380 C362 392 412 430 416 512 Z" fill="#ff6a2b"/>
+    <path d="M150 512 C152 470 160 440 176 418" stroke="#e8551a" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M362 512 C360 470 352 440 336 418" stroke="#e8551a" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <!-- neck -->
+    <path d="M222 340 h68 v48 c-10 16 -58 16 -68 0 Z" fill="#b87650"/>
+    <!-- collar -->
+    <path d="M210 380 L256 420 L240 448 L196 396 Z" fill="#ff7d45"/>
+    <path d="M302 380 L256 420 L272 448 L316 396 Z" fill="#ff7d45"/>
+    <path d="M244 416 h24 v56 h-24 Z" fill="#1e2a4a"/>
+    <circle cx="256" cy="436" r="4" fill="#fff"/><circle cx="256" cy="458" r="4" fill="#fff"/>
+    <!-- ears -->
+    <ellipse cx="160" cy="250" rx="20" ry="28" fill="#c2835d"/>
+    <ellipse cx="352" cy="250" rx="20" ry="28" fill="#c2835d"/>
+    <!-- head -->
+    <ellipse cx="256" cy="246" rx="98" ry="112" fill="#c98b63"/>
+    <!-- hair: dark curls -->
+    <g fill="#2a1b14">
+      <path d="M156 236 C148 150 200 112 256 112 C318 112 366 150 356 236 C346 200 330 182 300 176 C270 190 230 190 206 176 C182 184 166 206 156 236 Z"/>
+      <circle cx="176" cy="168" r="26"/><circle cx="206" cy="138" r="28"/><circle cx="244" cy="124" r="30"/>
+      <circle cx="284" cy="124" r="30"/><circle cx="320" cy="140" r="28"/><circle cx="344" cy="172" r="24"/>
+      <circle cx="222" cy="168" r="22"/><circle cx="262" cy="160" r="22"/><circle cx="300" cy="166" r="20"/>
+      <circle cx="160" cy="200" r="16"/><circle cx="352" cy="204" r="15"/>
+    </g>
+    <g fill="#3d2a20"><circle cx="236" cy="132" r="7"/><circle cx="292" cy="134" r="7"/><circle cx="206" cy="150" r="6"/><circle cx="318" cy="152" r="6"/></g>
+    <!-- sunglasses -->
+    <path d="M160 226 L176 222" stroke="#38c6f4" stroke-width="9" stroke-linecap="round"/>
+    <path d="M352 226 L336 222" stroke="#38c6f4" stroke-width="9" stroke-linecap="round"/>
+    <rect x="170" y="206" width="78" height="60" rx="20" fill="url(#lens)" stroke="#121212" stroke-width="9"/>
+    <rect x="264" y="206" width="78" height="60" rx="20" fill="url(#lens)" stroke="#121212" stroke-width="9"/>
+    <path d="M248 226 q8 -8 16 0" stroke="#121212" stroke-width="8" fill="none"/>
+    <path d="M186 248 L214 218" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/>
+    <path d="M200 254 L222 230" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+    <path d="M280 248 L308 218" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/>
+    <path d="M294 254 L316 230" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+    <!-- nose -->
+    <path d="M250 270 q6 16 14 0" stroke="#a4683f" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <!-- big smile -->
+    <path d="M206 296 C220 340 292 340 306 296 Z" fill="#5a1f1f"/>
+    <path d="M212 299 C226 314 286 314 300 299 L298 304 C282 318 230 318 214 304 Z" fill="#fff"/>
+    <path d="M250 300 v12" stroke="#5a1f1f" stroke-width="3"/>
+    <path d="M232 324 q24 12 48 0" stroke="#e7707a" stroke-width="10" fill="none" stroke-linecap="round" opacity=".8"/>
+  </g>
+  <circle cx="256" cy="256" r="248" fill="none" stroke="#8edb7a" stroke-width="12"/>
+</svg>

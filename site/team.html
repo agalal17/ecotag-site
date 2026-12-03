@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who we are · Eco Tag</title>
+<meta name="description" content="Meet the Eco Tag team and get in touch.">
+<link rel="canonical" href="https://www.ecotag.org.uk/team.html">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Nunito:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top" id="top"></header>
+
+<section class="hero small">
+  <svg class="cloud c2" width="130" height="60" viewBox="0 0 150 70" aria-hidden="true"><path d="M30 64h92a24 24 0 0 0 0-48 34 34 0 0 0-64-4A26 26 0 0 0 30 64Z"/></svg>
+  <div class="inner">
+    <h1 class="up">Who we are</h1>
+    <p class="up" style="animation-delay:.1s">We are four kids who think every piece of clothing should tell the truth about the planet.</p>
+    <div class="up tags" style="justify-content:center;animation-delay:.2s"><span style="background:#fff">Make clothes honest</span><span style="background:#fff">Help everyone choose</span><span style="background:#fff">Make it the law</span></div>
+  </div>
+  <svg class="hills" height="60" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C360 0 720 10 1080 40 C1260 55 1360 50 1440 30 V60 H0 Z" fill="#8edb7a"/></svg>
+</section>
+
+<section class="wrap sec stack">
+  <div><h2>Meet the team</h2><span class="muted" style="font-weight:700">Tap a team member to find out more.</span></div>
+  <div class="grid-wide" id="kids" style="align-items:start"></div>
+  <p class="muted" style="margin:0;font-size:14px">We use cartoon avatars instead of photos, to keep us safe online.</p>
+</section>
+
+
+<footer id="foot"></footer>
+<script src="assets/common.js"></script>
+<script>
+/* The team. To change a name, role or fact, edit this list. */
+var KIDS = [
+  { kind: 'adam', img: 'assets/adam-avatar.svg', name: 'Adam', role: 'Team Leader', bg: '#e3f4ff', tagline: 'Leads the Eco Tag team and had the big idea for Eco Tag.',
+    power: 'Can spot a polyester label from across the room.', tip: 'Wear your favourite T-shirt at least 30 times.', fact: 'Came up with the Eco Tag idea after learning about fast fashion at school.' },
+  { kind: 'penguin', name: 'Captain Wobbles the Penguin', role: 'Brand Score Boss', bg: '#eefbe8', tagline: 'Checks every brand and works out the grades.',
+    power: 'Can do sums faster than a calculator (nearly).', tip: 'Read the care label before you buy.', fact: 'Penguins wear the same tuxedo every day, the ultimate slow fashion!' },
+  { kind: 'sloth', name: 'Professor Snooze the Sloth', role: 'Fact Finder', bg: '#fff6d6', tagline: 'Finds out the facts for our Label Detectives posts.',
+    power: 'Reads very slowly, so never misses a detail.', tip: 'Fix small holes instead of buying new clothes.', fact: 'Sloths move so slowly that tiny plants grow in their fur.' },
+  { kind: 'koala', name: 'Twinkle-Toes the Koala', role: 'Design Wizard', bg: '#ffe9d6', tagline: 'Draws the labels, logo and website.',
+    power: 'Can turn any doodle into a design.', tip: 'Swap clothes with friends when you grow out of them.', fact: 'Koalas sleep up to 20 hours a day, which saves a lot of energy.' }
+];
+var AVATARS = {
+  otter: '<circle cx="60" cy="60" r="56" fill="#fff"/><circle cx="28" cy="40" r="11" fill="#9c6b43"/><circle cx="92" cy="40" r="11" fill="#9c6b43"/><ellipse cx="60" cy="66" rx="40" ry="36" fill="#b98a5e"/><ellipse cx="60" cy="80" rx="23" ry="17" fill="#efd9bd"/><circle cx="45" cy="59" r="5.5" fill="#12324a"/><circle cx="75" cy="59" r="5.5" fill="#12324a"/><circle cx="46.5" cy="57.5" r="1.8" fill="#fff"/><circle cx="76.5" cy="57.5" r="1.8" fill="#fff"/><ellipse cx="60" cy="73" rx="7" ry="5" fill="#3b2a20"/><path d="M53 83 q7 7 14 0" stroke="#3b2a20" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M40 78 h-12 M40 83 l-11 4 M80 78 h12 M80 83 l11 4" stroke="#7a5638" stroke-width="2" stroke-linecap="round"/>',
+  penguin: '<circle cx="60" cy="60" r="56" fill="#fff"/><ellipse cx="60" cy="66" rx="40" ry="38" fill="#2b3a55"/><circle cx="48" cy="66" r="17" fill="#fff"/><circle cx="72" cy="66" r="17" fill="#fff"/><ellipse cx="60" cy="80" rx="22" ry="16" fill="#fff"/><circle cx="50" cy="62" r="5" fill="#12324a"/><circle cx="70" cy="62" r="5" fill="#12324a"/><path d="M51 73 L69 73 L60 84 Z" fill="#ff9f43"/><circle cx="40" cy="76" r="5" fill="#f4a9a0" opacity=".7"/><circle cx="80" cy="76" r="5" fill="#f4a9a0" opacity=".7"/><path d="M32 34 Q60 10 88 34 Z" fill="#fff"/><rect x="31" y="31" width="58" height="8" rx="3" fill="#12324a"/><circle cx="60" cy="26" r="4" fill="#ffd95c"/>',
+  sloth: '<circle cx="60" cy="60" r="56" fill="#fff"/><ellipse cx="60" cy="62" rx="42" ry="38" fill="#a89684"/><ellipse cx="60" cy="68" rx="33" ry="27" fill="#efe3cf"/><ellipse cx="45" cy="63" rx="11" ry="7" fill="#5b4636" transform="rotate(-15 45 63)"/><ellipse cx="75" cy="63" rx="11" ry="7" fill="#5b4636" transform="rotate(15 75 63)"/><path d="M40 63 q5 4 10 0 M70 63 q5 4 10 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="45" cy="63" r="12" stroke="#12324a" stroke-width="2.5" fill="none"/><circle cx="75" cy="63" r="12" stroke="#12324a" stroke-width="2.5" fill="none"/><path d="M57 63 h6" stroke="#12324a" stroke-width="2.5"/><ellipse cx="60" cy="75" rx="6" ry="4" fill="#3b2a20"/><path d="M50 83 q10 8 20 0" stroke="#3b2a20" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+  koala: '<circle cx="60" cy="60" r="56" fill="#fff"/><circle cx="25" cy="44" r="20" fill="#9aa5b1"/><circle cx="25" cy="44" r="11" fill="#f6c6d0"/><circle cx="95" cy="44" r="20" fill="#9aa5b1"/><circle cx="95" cy="44" r="11" fill="#f6c6d0"/><ellipse cx="60" cy="66" rx="38" ry="36" fill="#b6c0ca"/><circle cx="45" cy="60" r="5" fill="#12324a"/><circle cx="75" cy="60" r="5" fill="#12324a"/><ellipse cx="60" cy="73" rx="9" ry="12" fill="#3a4350"/><path d="M52 90 q8 6 16 0" stroke="#3a4350" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="38" cy="76" r="5" fill="#f4a9a0" opacity=".7"/><circle cx="82" cy="76" r="5" fill="#f4a9a0" opacity=".7"/><path d="M78 22 C78 14 86 10 94 12 C94 20 88 24 80 24 Z" fill="#8edb7a"/>'
+};
+var open = -1;
+function drawKids() {
+  document.getElementById('kids').innerHTML = KIDS.map(function (k, i) {
+    var on = open === i;
+    return '<button type="button" class="kid lift up" data-kid="' + i + '" aria-expanded="' + on + '" style="background:' + k.bg + ';animation-delay:' + (i * 0.08) + 's">' +
+      (k.img ? '<img src="' + k.img + '" width="130" height="130" alt="' + esc(k.name) + '’s avatar" style="border-radius:50%;display:block">' : '<svg width="130" height="130" viewBox="0 0 120 120" role="img" aria-label="' + k.kind + ' avatar">' + AVATARS[k.kind] + '</svg>') +
+      '<span style="font-size:22px;font-weight:900;line-height:1.2">' + esc(k.name) + '</span><span class="role">' + esc(k.role) + '</span>' +
+      '<span class="muted" style="font-size:16px">' + esc(k.tagline) + '</span>' +
+      (on ? '<span class="more pop"><span><b>Superpower:</b> ' + esc(k.power) + '</span><span><b>Favourite eco tip:</b> ' + esc(k.tip) + '</span><span><b>Fun fact:</b> ' + esc(k.fact) + '</span></span>' : '') +
+      '<span style="font-size:14px;font-weight:900;color:#2f7d3a">' + (on ? 'Tap to close' : 'Tap to meet me') + '</span></button>';
+  }).join('');
+}
+document.addEventListener('click', function (e) {
+  var t = e.target.closest('[data-kid]'); if (!t) return; var i = +t.dataset.kid; open = open === i ? -1 : i; drawKids();
+});
+drawKids();
+
+</script>
+</body>
+</html>

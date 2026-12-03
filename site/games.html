@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Games · Eco Tag</title>
+<meta name="description" content="Fun games for kids about fast fashion and the planet. Play Wardrobe Rescue and Speed Sort.">
+<link rel="canonical" href="https://www.ecotag.org.uk/games.html">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Nunito:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.gtabs{display:flex;flex-wrap:wrap;gap:12px}
+.gtab{cursor:pointer;border:0;border-radius:22px;padding:14px 22px;background:#fff;box-shadow:0 0 0 2px var(--line);display:flex;align-items:center;gap:12px;font-weight:900;font-size:18px;text-align:left}
+.gtab small{display:block;font-weight:700;font-size:14px;color:var(--muted)}
+.gtab[aria-pressed="true"]{background:var(--mint2);box-shadow:0 0 0 3px var(--grass)}
+.gtab .em{font-size:30px}
+.stage{background:#fff;border-radius:30px;padding:28px;box-shadow:0 0 0 1px var(--line)}
+.meter-wrap{display:flex;align-items:center;gap:16px}
+.earth{width:96px;height:96px;flex-shrink:0;transition:transform .3s}
+.earth.bump{animation:pulse .5s}
+.meter{flex:1}
+.meter .bar{height:20px}
+.meter .bar i{height:20px}
+.q{font-family:Archivo,Arial,sans-serif;font-size:clamp(24px,3.4vw,32px);line-height:1.2;margin:6px 0 0}
+.scene{font-size:64px;line-height:1}
+.opts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.opt{cursor:pointer;border:0;border-radius:20px;padding:18px;background:var(--sky2);box-shadow:0 0 0 2px var(--sky3);font-weight:800;font-size:18px;text-align:left;display:flex;gap:12px;align-items:center;min-height:84px}
+.opt .em{font-size:30px}
+.opt:disabled{cursor:default}
+.opt.best{background:#d9f5cf;box-shadow:0 0 0 3px #4cb04f}
+.opt.ok{background:#fff3c4;box-shadow:0 0 0 3px #e0b400}
+.opt.bad{background:#ffe0e0;box-shadow:0 0 0 3px #e46a6a}
+.opt.dim{opacity:.45}
+.feedback{border-radius:20px;padding:18px 20px;font-size:17px}
+.feedback b{font-size:20px}
+.stars{font-size:44px;letter-spacing:6px}
+.bins{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.bin{cursor:pointer;border:0;border-radius:24px;padding:18px 10px;font-weight:900;font-size:18px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 0 0 2px rgba(18,50,74,.12)}
+.bin .em{font-size:44px}
+.bin small{font-weight:700;font-size:13px;color:var(--muted)}
+.item{background:var(--sky2);border-radius:26px;padding:26px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.item .em{font-size:80px;line-height:1}
+.item b{font-size:24px;line-height:1.25}
+.item.right{background:#d9f5cf}
+.item.wrong{background:#ffe0e0;animation:wiggle .35s}
+.hud{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-weight:900}
+.pill{background:var(--sky);border-radius:999px;padding:6px 16px}
+.timer .bar i{background:var(--grass)}
+.big-btn{font-size:20px;padding:16px 34px}
+@media (max-width:600px){.bins{grid-template-columns:1fr}.bin{flex-direction:row;justify-content:flex-start;padding:14px 18px}.bin .em{font-size:34px}.stage{padding:20px}}
+</style>
+</head>
+<body>
+<header class="top" id="top"></header>
+
+<section class="hero small">
+  <svg class="cloud c2" width="130" height="60" viewBox="0 0 150 70" aria-hidden="true"><path d="M30 64h92a24 24 0 0 0 0-48 34 34 0 0 0-64-4A26 26 0 0 0 30 64Z"/></svg>
+  <div class="inner" style="align-items:flex-start;text-align:left;max-width:1160px">
+    <h1 class="up">Planet Games</h1>
+    <p class="up" style="animation-delay:.1s">Play, learn and help the planet. Every choice you make with your clothes counts!</p>
+  </div>
+  <svg class="hills" height="60" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C360 0 720 10 1080 40 C1260 55 1360 50 1440 30 V60 H0 Z" fill="#8edb7a"/></svg>
+</section>
+
+<main class="wrap sec stack" id="main" style="gap:22px">
+  <div class="gtabs" role="group" aria-label="Choose a game">
+    <button type="button" class="gtab lift" data-game="rescue" aria-pressed="true"><span class="em" aria-hidden="true">🌍</span><span>Wardrobe Rescue<small>Make smart choices and keep Earth happy</small></span></button>
+    <button type="button" class="gtab lift" data-game="sort" aria-pressed="false"><span class="em" aria-hidden="true">⏱️</span><span>Speed Sort<small>Repair, pass it on or recycle? Be quick!</small></span></button>
+  </div>
+  <div class="stage" id="stage" aria-live="polite"></div>
+</main>
+
+<footer id="foot"></footer>
+<script src="assets/common.js"></script>
+<script>
+/* ================================================================
+   Planet Games. To add a question, copy one block in RESCUE or one line in SORT_ITEMS.
+   In RESCUE each answer has a score: 2 = best for the planet, 1 = OK, 0 = not great.
+   ================================================================ */
+var RESCUE = [
+  { em: '👖', q: 'Your favourite jeans have a small hole in the knee. What do you do?',
+    a: [['🗑️', 'Throw them away and get new ones', 0], ['🧵', 'Patch them with a cool patch', 2], ['✂️', 'Turn them into shorts for summer', 1]],
+    fact: 'Making one pair of jeans can use thousands of litres of water. Fixing them saves all of it!' },
+  { em: '🎉', q: 'You have a party next week. You want something new to wear.',
+    a: [['🛍️', 'Buy a cheap outfit you will wear once', 0], ['🤝', 'Borrow or swap an outfit with a friend', 2], ['🎀', 'Make an old outfit look new with accessories', 1]],
+    fact: 'Lots of fast fashion clothes are only worn a few times before they are thrown away.' },
+  { em: '🏷️', q: 'The shop has a sale: 3 T-shirts for £5! What do you do?',
+    a: [['🛒', 'Buy all three, just in case', 0], ['🙅', 'Skip it, you already have enough T-shirts', 2], ['☝️', 'Buy one only if you really need it', 1]],
+    fact: 'Cheap clothes still cost the planet a lot: energy, water and chemicals to make them.' },
+  { em: '🧥', q: 'Your fleece has only been worn once. Does it need washing?',
+    a: [['🔥', 'Wash it hot straight away', 0], ['🌬️', 'Air it out and wear it again', 2], ['🧺', 'Wash it later, cool, in a full machine', 1]],
+    fact: 'Washing fleece and polyester can release tiny plastic threads that end up in rivers and the sea.' },
+  { em: '⚽', q: 'You have grown out of your football kit. It is still in good shape.',
+    a: [['🗑️', 'Put it in the bin', 0], ['🎁', 'Give it to a younger friend or a charity shop', 2], ['♻️', 'Put it in a clothes recycling bank', 1]],
+    fact: 'Around the world, about one rubbish truck of clothes is burned or dumped every second.' },
+  { em: '👕', q: 'You need a new T-shirt. Which one do you pick?',
+    a: [['💸', 'A £2 plastic polyester one', 0], ['🔁', 'A second-hand one from a charity shop', 2], ['🌱', 'A new one made from organic or recycled cotton', 1]],
+    fact: 'Second-hand clothes are already made, so they need no new water, energy or materials.' },
+  { em: '🪡', q: 'A button falls off your coat. Oh no!',
+    a: [['🛍️', 'Ask for a brand new coat', 0], ['🧵', 'Sew it back on with a grown-up', 2], ['📎', 'Use a safety pin for now', 1]],
+    fact: 'Wearing clothes for longer is one of the easiest ways to help the planet.' },
+  { em: '🔍', q: 'You are shopping for a jumper. How do you choose?',
+    a: [['💰', 'Just pick the cheapest one', 0], ['🏷️', 'Check the Eco Tag grade and pick an A or B', 2], ['❓', 'Ask the shop who made it and where', 1]],
+    fact: 'Food has labels for fat and sugar. Eco Tag shows how kind clothes are to the planet.' },
+  { em: '📦', q: 'Your wardrobe is bursting with clothes you never wear.',
+    a: [['🗑️', 'Throw the old ones in the bin', 0], ['🔄', 'Hold a clothes swap party with friends', 2], ['🏪', 'Take them to a charity shop', 1]],
+    fact: 'Clothes in landfill can take many years to break down.' },
+  { em: '✈️', q: 'Two T-shirts look the same. One was flown here, one came by ship.',
+    a: [['✈️', 'Pick the one that was flown here', 0], ['🚢', 'Pick the one that came by ship', 2], ['🤷', 'It does not matter', 0]],
+    fact: 'Clothes shipped by sea make far less pollution than clothes sent by plane.' }
+];
+
+var SORT_BINS = {
+  fix: { em: '🧵', name: 'Repair it', note: 'Small damage', bg: '#d9f5cf' },
+  give: { em: '🎁', name: 'Pass it on', note: 'Swap or donate', bg: '#d6efff' },
+  rec: { em: '♻️', name: 'Recycle it', note: 'Worn out', bg: '#fff3c4' }
+};
+var SORT_ITEMS = [
+  ['👕', 'T-shirt with one tiny hole', 'fix'], ['🧥', 'Coat with a missing button', 'fix'], ['👖', 'Jeans with a split seam', 'fix'],
+  ['🧥', 'Hoodie with a broken zip', 'fix'], ['🎒', 'School bag with a loose strap', 'fix'],
+  ['🧶', 'Jumper you have grown out of', 'give'], ['👗', 'Party dress worn only once', 'give'], ['👟', 'Trainers too small, but like new', 'give'],
+  ['⚽', 'Football kit that no longer fits', 'give'], ['🧢', 'Cap you never wear', 'give'],
+  ['🧦', 'Socks full of big holes', 'rec'], ['🩳', 'Shorts ripped in lots of places', 'rec'], ['👚', 'Faded top with stains that will not wash out', 'rec'],
+  ['🧤', 'Gloves worn so thin you can see through them', 'rec'], ['🩲', 'Old worn-out pants', 'rec']
+];
+
+var $ = function (id) { return document.getElementById(id); };
+var stage = $('stage'), current = 'rescue', timerId = null;
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function best(key, val) { try { var b = +localStorage.getItem(key) || 0; if (val > b) { localStorage.setItem(key, val); return val; } return b; } catch (e) { return val; } }
+
+/* Earth face changes with planet health (0 to 100) */
+function earth(h) {
+  var mood = h >= 70 ? 'M34 62 Q50 76 66 62' : h >= 40 ? 'M36 66 H64' : 'M34 70 Q50 58 66 70';
+  var col = h >= 70 ? '#7cc8f7' : h >= 40 ? '#a9cfe3' : '#c2c9cf', land = h >= 70 ? '#4cb04f' : h >= 40 ? '#9cbf6a' : '#b0a68f';
+  return '<svg class="earth" id="earth" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="' + col + '" stroke="#12324a" stroke-width="4"/>' +
+    '<path d="M18 40 C20 28 34 22 40 28 C44 34 36 40 30 42 C24 44 22 48 18 40Z M56 12 C66 12 80 20 82 30 C76 34 68 30 62 28 C56 26 52 18 56 12Z M60 78 C66 72 78 72 80 76 C76 84 66 88 60 78Z" fill="' + land + '"/>' +
+    '<circle cx="38" cy="48" r="5" fill="#12324a"/><circle cx="62" cy="48" r="5" fill="#12324a"/>' +
+    (h >= 70 ? '<circle cx="28" cy="60" r="5" fill="#ff9b9b" opacity=".7"/><circle cx="72" cy="60" r="5" fill="#ff9b9b" opacity=".7"/>' : '') +
+    (h < 40 ? '<path d="M70 30 q4 8 0 10 q-4 -2 0 -10Z" fill="#7cc8f7" stroke="#12324a" stroke-width="2"/>' : '') +
+    '<path d="' + mood + '" fill="none" stroke="#12324a" stroke-width="4" stroke-linecap="round"/></svg>';
+}
+function gradeFor(p) { return p >= 0.9 ? 'A' : p >= 0.75 ? 'B' : p >= 0.6 ? 'C' : p >= 0.45 ? 'D' : 'E'; }
+var GCOL = { A: '#4cd06a', B: '#a8e67d', C: '#ffd95c', D: '#ffb066', E: '#ff7d7d' };
+var GWORD = { A: 'Planet Hero!', B: 'Super Saver!', C: 'Good start!', D: 'Keep trying!', E: 'Earth needs you!' };
+
+/* ---------- Game 1: Wardrobe Rescue ---------- */
+var R;
+function rescueIntro() {
+  stage.innerHTML = '<div class="stack pop" style="align-items:center;text-align:center;gap:14px">' + earth(60) +
+    '<h2 style="margin:0">Wardrobe Rescue</h2><p style="margin:0;max-width:560px;color:var(--muted)">Earth is counting on you! Answer 8 clothes questions. Smart choices make Earth happier. Not-so-smart choices make Earth sad.</p>' +
+    '<button type="button" class="btn big-btn lift" id="go">Start the rescue →</button></div>';
+  $('go').onclick = function () { R = { qs: shuffle(RESCUE).slice(0, 8).map(function (q) { return Object.assign({}, q, { a: shuffle(q.a) }); }), i: 0, h: 50, pts: 0, done: false }; rescueQ(); };
+}
+function rescueTop() {
+  return '<div class="meter-wrap">' + earth(R.h) + '<div class="meter stack" style="gap:6px"><div class="hud"><span>Earth happiness</span><span class="pill">Question ' + (R.i + 1) + ' of ' + R.qs.length + '</span></div>' +
+    '<div class="bar"><i style="width:' + R.h + '%;background:' + (R.h >= 70 ? '#4cd06a' : R.h >= 40 ? '#ffd95c' : '#ff7d7d') + '"></i></div></div></div>';
+}
+function rescueQ() {
+  var q = R.qs[R.i];
+  stage.innerHTML = '<div class="stack" style="gap:20px">' + rescueTop() +
+    '<div class="pop stack" style="gap:16px"><div style="display:flex;gap:16px;align-items:center"><span class="scene" aria-hidden="true">' + q.em + '</span><p class="q">' + esc(q.q) + '</p></div>' +
+    '<div class="opts">' + q.a.map(function (o, k) { return '<button type="button" class="opt lift" data-k="' + k + '"><span class="em" aria-hidden="true">' + o[0] + '</span>' + esc(o[1]) + '</button>'; }).join('') + '</div>' +
+    '<div id="fb"></div></div></div>';
+}
+function rescuePick(k) {
+  var q = R.qs[R.i], s = q.a[k][2];
+  R.pts += s; R.h = Math.max(0, Math.min(100, R.h + (s === 2 ? 12 : s === 1 ? 4 : -12)));
+  var bestK = 0; q.a.forEach(function (o, j) { if (o[2] > q.a[bestK][2]) bestK = j; });
+  stage.querySelectorAll('.opt').forEach(function (b, j) {
+    b.disabled = true; b.classList.remove('lift');
+    if (j === k) b.classList.add(s === 2 ? 'best' : s === 1 ? 'ok' : 'bad');
+    else if (j === bestK) b.classList.add('best'); else b.classList.add('dim');
+  });
+  var title = s === 2 ? '🌟 Brilliant! Earth loves that.' : s === 1 ? '👍 Not bad! There is an even better choice.' : '😟 Oh no! Earth is a bit sad.';
+  var bg = s === 2 ? '#d9f5cf' : s === 1 ? '#fff3c4' : '#ffe0e0';
+  $('fb').innerHTML = '<div class="feedback pop" style="background:' + bg + '"><b>' + title + '</b><br>' + esc(q.fact) + '</div>' +
+    '<div style="margin-top:14px"><button type="button" class="btn lift" id="next">' + (R.i + 1 < R.qs.length ? 'Next question →' : 'See my result →') + '</button></div>';
+  var top = stage.querySelector('.meter-wrap'); top.outerHTML = rescueTop();
+  $('earth').classList.add('bump');
+  $('next').onclick = function () { R.i++; if (R.i < R.qs.length) rescueQ(); else rescueEnd(); };
+  $('next').focus({ preventScroll: true });
+}
+function rescueEnd() {
+  var p = R.pts / (R.qs.length * 2), g = gradeFor(p), stars = Math.round(p * 5), hi = best('ecotag-rescue-best', R.pts);
+  stage.innerHTML = '<div class="stack pop" style="align-items:center;text-align:center;gap:12px">' + earth(R.h) +
+    '<span class="eyebrow">Your Eco Tag grade</span><span class="grade pulse" style="width:96px;height:96px;font-size:52px;background:' + GCOL[g] + '">' + g + '</span>' +
+    '<h2 style="margin:0">' + GWORD[g] + '</h2><div class="stars" aria-label="' + stars + ' out of 5 stars">' + '★★★★★'.slice(0, stars) + '<span style="opacity:.2">' + '★★★★★'.slice(stars) + '</span></div>' +
+    '<p style="margin:0;color:var(--muted);font-weight:700">You scored ' + R.pts + ' out of ' + (R.qs.length * 2) + ' planet points. Your best: ' + hi + '.</p>' +
+    '<div class="fact yellow" style="max-width:560px;text-align:left"><b>Remember the 3 golden rules</b><br>Buy less. Love it longer. Pass it on.</div>' +
+    '<div class="row" style="gap:10px;justify-content:center"><button type="button" class="btn lift" id="again">Play again</button><button type="button" class="btn ghost lift" data-game="sort">Try Speed Sort →</button></div></div>';
+  $('again').onclick = rescueIntro;
+}
+
+/* ---------- Game 2: Speed Sort ---------- */
+var S, SORT_TIME = 45;
+function sortIntro() {
+  stage.innerHTML = '<div class="stack pop" style="align-items:center;text-align:center;gap:16px"><span style="font-size:64px" aria-hidden="true">⏱️</span>' +
+    '<h2 style="margin:0">Speed Sort</h2><p style="margin:0;max-width:600px;color:var(--muted)">Clothes are coming! Decide what to do with each one before the clock runs out.</p>' +
+    '<div class="bins" style="width:100%;max-width:700px">' + Object.keys(SORT_BINS).map(function (k) { var b = SORT_BINS[k];
+      return '<div class="bin" style="background:' + b.bg + ';cursor:default"><span class="em" aria-hidden="true">' + b.em + '</span>' + b.name + '<small>' + b.note + '</small></div>'; }).join('') + '</div>' +
+    '<button type="button" class="btn big-btn lift" id="go">Start! (' + SORT_TIME + ' seconds)</button></div>';
+  $('go').onclick = function () {
+    S = { items: shuffle(SORT_ITEMS), i: 0, right: 0, wrong: 0, streak: 0, left: SORT_TIME, missed: [], lock: false };
+    sortDraw(); clearInterval(timerId);
+    timerId = setInterval(function () { S.left--; var t = $('tbar'); if (t) { t.style.width = (S.left / SORT_TIME * 100) + '%'; t.style.background = S.left <= 10 ? '#ff7d7d' : '#8edb7a'; $('tnum').textContent = S.left + 's'; } if (S.left <= 0) sortEnd(); }, 1000);
+  };
+}
+function sortDraw() {
+  if (S.i >= S.items.length) S.items = S.items.concat(shuffle(SORT_ITEMS));
+  var it = S.items[S.i];
+  stage.innerHTML = '<div class="stack" style="gap:18px"><div class="hud"><span class="pill">✅ ' + S.right + '</span><span class="pill">🔥 Streak ' + S.streak + '</span><span class="pill" id="tnum">' + S.left + 's</span></div>' +
+    '<div class="bar timer"><i id="tbar" style="width:' + (S.left / SORT_TIME * 100) + '%;background:' + (S.left <= 10 ? '#ff7d7d' : '#8edb7a') + '"></i></div>' +
+    '<div class="item pop" id="item"><span class="em" aria-hidden="true">' + it[0] + '</span><b>' + esc(it[1]) + '</b><span id="say" class="muted" style="font-weight:800;min-height:26px"></span></div>' +
+    '<div class="bins">' + Object.keys(SORT_BINS).map(function (k) { var b = SORT_BINS[k];
+      return '<button type="button" class="bin lift" data-bin="' + k + '" style="background:' + b.bg + '"><span class="em" aria-hidden="true">' + b.em + '</span>' + b.name + '<small>' + b.note + '</small></button>'; }).join('') + '</div></div>';
+}
+function sortPick(k) {
+  if (S.lock) return; S.lock = true;
+  var it = S.items[S.i], ok = it[2] === k, el = $('item');
+  if (ok) { S.right++; S.streak++; el.classList.add('right'); $('say').textContent = S.streak >= 3 ? '🔥 ' + S.streak + ' in a row!' : '✅ Correct!'; }
+  else { S.wrong++; S.streak = 0; S.missed.push(it); el.classList.add('wrong'); $('say').textContent = 'Best choice: ' + SORT_BINS[it[2]].em + ' ' + SORT_BINS[it[2]].name; }
+  setTimeout(function () { if (S.left <= 0) return; S.i++; S.lock = false; sortDraw(); }, ok ? 450 : 1300);
+}
+function sortEnd() {
+  clearInterval(timerId); timerId = null;
+  var hi = best('ecotag-sort-best', S.right), total = S.right + S.wrong, p = total ? S.right / total : 0;
+  var tips = S.missed.slice(0, 3).map(function (it) { return '<li>' + it[0] + ' ' + esc(it[1]) + ' → <b>' + SORT_BINS[it[2]].name + '</b></li>'; }).join('');
+  stage.innerHTML = '<div class="stack pop" style="align-items:center;text-align:center;gap:12px"><span style="font-size:64px" aria-hidden="true">' + (S.right >= 12 ? '🏆' : S.right >= 7 ? '🥈' : '🌱') + '</span>' +
+    '<h2 style="margin:0">Time is up!</h2><p style="margin:0;font-size:22px;font-weight:900">You sorted ' + S.right + ' clothes correctly' + (total ? ' (' + Math.round(p * 100) + '% right)' : '') + '.</p>' +
+    '<p style="margin:0;color:var(--muted);font-weight:700">Your best score: ' + hi + '</p>' +
+    (tips ? '<div class="fact" style="max-width:560px;text-align:left"><b>Learn from these</b><ul style="margin:6px 0 0;padding-left:20px">' + tips + '</ul></div>' : '') +
+    '<div class="fact yellow" style="max-width:560px;text-align:left"><b>Did you know?</b><br>Repairing or passing on clothes is better than recycling. Recycling is still much better than the bin!</div>' +
+    '<div class="row" style="gap:10px;justify-content:center"><button type="button" class="btn lift" id="again">Play again</button><button type="button" class="btn ghost lift" data-game="rescue">Try Wardrobe Rescue →</button></div></div>';
+  $('again').onclick = sortIntro;
+}
+
+/* ---------- Switching games ---------- */
+function pickGame(g) {
+  current = g; clearInterval(timerId); timerId = null;
+  document.querySelectorAll('.gtab').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.game === g); });
+  if (g === 'sort') sortIntro(); else rescueIntro();
+}
+document.addEventListener('click', function (e) {
+  var t = e.target.closest('[data-game]'); if (t) { pickGame(t.dataset.game); if (!t.classList.contains('gtab')) window.scrollTo({ top: $('main').offsetTop - 80 }); return; }
+  var o = e.target.closest('.opt'); if (o && !o.disabled) { rescuePick(+o.dataset.k); return; }
+  var b = e.target.closest('[data-bin]'); if (b && S && timerId) sortPick(b.dataset.bin);
+});
+pickGame(location.hash === '#sort' ? 'sort' : 'rescue');
+</script>
+</body>
+</html>

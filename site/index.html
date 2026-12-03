@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eco Tag · How green are your clothes?</title>
+<meta name="description" content="Eco Tag is a simple label that shows how kind clothes are to the planet and the people who make them.">
+<link rel="canonical" href="https://www.ecotag.org.uk/">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Nunito:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top" id="top"></header>
+
+<section class="hero">
+  <svg class="cloud c1" width="150" height="70" viewBox="0 0 150 70" aria-hidden="true"><path d="M30 64h92a24 24 0 0 0 0-48 34 34 0 0 0-64-4A26 26 0 0 0 30 64Z"/></svg>
+  <svg class="cloud c2" width="110" height="52" viewBox="0 0 150 70" aria-hidden="true"><path d="M30 64h92a24 24 0 0 0 0-48 34 34 0 0 0-64-4A26 26 0 0 0 30 64Z"/></svg>
+  <svg class="sun" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="#ffd95c"/></svg>
+  <div class="inner">
+    <svg class="bob" width="96" height="64" viewBox="0 0 120 80" aria-hidden="true"><path d="M32 6 H108 a8 8 0 0 1 8 8 V66 a8 8 0 0 1 -8 8 H32 L6 40 Z" fill="#4cb85c"/><circle cx="25" cy="40" r="6" fill="#e3f4ff"/><path d="M54 56 C54 36 68 24 94 24 C94 46 80 58 58 58 Z" fill="#fff"/><path d="M58 56 L84 32" stroke="#4cb85c" stroke-width="3" stroke-linecap="round"/></svg>
+    <h1 class="up">How green are your clothes?</h1>
+    <p class="up" style="animation-delay:.1s">Search a brand. Tap to see its Eco Tag.</p>
+    <form class="search up" style="animation-delay:.2s" id="searchForm" role="search">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3d5a70" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label for="q" class="sr">Search brands</label>
+      <input id="q" type="search" placeholder="Try Leafline or Fizzy Threads" autocomplete="off">
+      <button class="btn" type="submit">Search</button>
+    </form>
+  </div>
+  <svg class="hills" height="120" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C240 10 480 10 720 60 C960 110 1200 100 1440 40 V120 H0 Z" fill="#b8eba6"/><path d="M0 95 C300 55 560 70 820 95 C1080 120 1260 90 1440 80 V120 H0 Z" fill="#8edb7a"/></svg>
+</section>
+
+<section id="brands" class="wrap sec stack">
+  <div class="row" style="justify-content:space-between;align-items:baseline"><h2>Brands</h2><span class="muted" style="font-weight:800;font-size:16px" id="count"></span></div>
+  <div class="row" style="gap:8px;align-items:center">
+    <div id="filters" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+    <span style="flex:1 1 20px"></span>
+    <button class="btn ghost" type="button" id="sortBtn">Sort: Best first</button>
+  </div>
+  <div class="grid" id="brandGrid"></div>
+  <div id="noBrands" class="card bg-sky" hidden style="font-weight:700">No brands found. Try another name or grade.</div>
+  <div id="detail"></div>
+</section>
+
+<section id="how" class="bg-sky">
+  <div class="wrap sec stack">
+    <div><h2>What we check</h2><span class="muted" style="font-weight:700">Tap a category to learn about it.</span></div>
+    <div id="catBtns" style="display:flex;flex-wrap:wrap;gap:10px"></div>
+    <div id="catPanel" class="card" style="border-radius:30px;padding:30px"></div>
+    <div><b style="font-size:17px">The overall grade</b><br><span class="muted" style="font-weight:700">All 6 ratings add up to one score, which gives the grade from A to E.</span></div>
+    <div id="key" style="display:flex;flex-wrap:wrap;gap:10px"></div>
+  </div>
+</section>
+
+<section id="make" class="wrap sec stack">
+  <div><h2>Make your own Eco Tag</h2><span class="muted" style="font-weight:700">Tap each line to change it. Watch the grade change.</span></div>
+  <div class="row" style="gap:28px">
+    <div class="side" style="max-width:460px;display:flex;flex-direction:column;gap:8px">
+      <div id="builder" style="display:flex;flex-direction:column;gap:8px"></div>
+      <button class="btn ghost" type="button" id="resetBuild" style="align-self:flex-start">Reset</button>
+    </div>
+    <div class="grow card bg-sky" style="border-radius:30px;padding:30px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center" aria-live="polite">
+      <span class="eyebrow">Your grade</span>
+      <span class="big-grade" id="myGrade"></span>
+      <span style="font-weight:900;font-size:24px" id="myMeaning"></span>
+      <div class="bar" style="width:100%;max-width:320px;background:#fff"><i id="myBar"></i></div>
+      <span class="muted" style="font-weight:700;font-size:15px" id="myPct"></span>
+    </div>
+  </div>
+</section>
+
+<section id="play" class="bg-mint">
+  <div class="wrap sec row">
+    <div class="grow card" style="border-radius:30px;padding:30px;display:flex;flex-direction:column;gap:16px">
+      <span class="eyebrow">Guess the grade</span>
+      <span style="font-size:30px;font-weight:900;line-height:1.15" id="gName"></span>
+      <span class="muted" style="font-size:16px" id="gHint"></span>
+      <div id="gOpts" style="display:flex;flex-wrap:wrap;gap:10px"></div>
+      <div id="gResult" aria-live="polite"></div>
+      <span class="muted" style="font-weight:800;font-size:15px" id="gScore"></span>
+    </div>
+    <div class="side card" style="border-radius:30px;padding:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center">
+      <span class="eyebrow">Take the pledge</span>
+      <span style="font-size:24px;font-weight:900;line-height:1.2">I'll love my clothes for longer</span>
+      <button class="btn" type="button" id="pledgeBtn" style="background:#ffd95c">I pledge</button>
+      <span class="muted" style="font-weight:800" id="pledgeMsg"></span>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec stack">
+  <div class="row" style="justify-content:space-between;align-items:baseline"><h2>From the Label Detectives</h2><a href="detectives.html" style="font-weight:900;text-decoration:none">All posts →</a></div>
+  <div class="grid-wide" id="latest"></div>
+</section>
+
+<footer id="foot"></footer>
+<script src="assets/common.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>

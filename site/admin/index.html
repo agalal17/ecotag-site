@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Eco Tag admin</title>
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Nunito:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.alist{display:flex;flex-direction:column;gap:10px}
+.aitem{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--sky2);border-radius:18px;padding:14px 16px}
+.aitem .t{font-weight:900;font-size:18px}
+.badge{font-size:12px;font-weight:900;padding:3px 10px;border-radius:999px;background:#fff}
+.badge.off{background:var(--pink)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px}
+.check{display:flex;align-items:center;gap:10px;font-weight:900}
+.check input{width:24px;height:24px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><span style="color:#12324a">Eco<span>Tag</span></span></a><span class="eyebrow">Admin</span></div></header>
+
+<main class="wrap sec" style="max-width:860px">
+
+  <!-- Step 1: log in -->
+  <section id="login" class="card bg-sky stack" style="border-radius:30px;padding:32px;max-width:460px;margin:0 auto">
+    <h1 style="font-size:40px">Admin login</h1>
+    <p class="muted" style="margin:0">Type the team password to add or change Label Detectives articles.</p>
+    <form id="loginForm" class="stack" style="gap:14px">
+      <div class="field"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required></div>
+      <div id="loginNote" aria-live="polite"></div>
+      <button class="btn" type="submit" style="align-self:flex-start">Log in</button>
+    </form>
+  </section>
+
+  <!-- Step 2: list of articles -->
+  <section id="panel" class="stack" hidden>
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <h1 style="font-size:40px">Our articles</h1>
+      <div class="toolbar"><button class="btn" type="button" id="newBtn">+ New article</button><button class="btn ghost" type="button" id="logout">Log out</button></div>
+    </div>
+    <div id="panelNote" aria-live="polite"></div>
+    <div class="alist" id="alist"></div>
+  </section>
+
+  <!-- Step 3: write or edit one article -->
+  <section id="editor" class="card stack" hidden style="border:2px solid var(--line);border-radius:30px;padding:28px">
+    <h2 id="edTitle">New article</h2>
+    <form id="edForm" class="stack" style="gap:14px">
+      <div class="field"><label for="f-title">Title</label><input id="f-title" maxlength="90" required></div>
+      <div class="row" style="gap:14px">
+        <div class="field side"><label for="f-tag">Topic</label><select id="f-tag"><option>Planet</option><option>People</option><option>Tips</option><option>News</option></select></div>
+        <div class="field side"><label for="f-mins">Minutes to read</label><input id="f-mins" type="number" min="1" max="20" value="2"></div>
+      </div>
+      <div class="field"><label for="f-teaser">Short summary (one sentence)</label><input id="f-teaser" maxlength="160" required></div>
+      <div class="field"><label for="f-body">The story</label><textarea id="f-body" rows="12" maxlength="12000" required></textarea>
+        <span class="muted" style="font-size:14px">Leave an empty line between paragraphs.</span></div>
+      <div class="field"><label for="f-tip">"Try this" mission (optional)</label><input id="f-tip" maxlength="200"></div>
+      <div class="row" style="gap:14px;align-items:flex-start">
+        <div class="grow stack" style="gap:10px">
+          <div class="field"><label for="f-cover">Cover picture</label><select id="f-cover"></select></div>
+          <div class="field"><label for="f-coverurl">Or paste an image web address (optional)</label><input id="f-coverurl" maxlength="400" placeholder="https://...">
+            <span class="muted" style="font-size:14px">Only use pictures you are allowed to use. The address must start with https://</span></div>
+        </div>
+        <img id="f-preview" alt="Cover preview" style="width:240px;aspect-ratio:2/1;object-fit:cover;border-radius:16px;background:#e3f4ff">
+      </div>
+      <label class="check"><input type="checkbox" id="f-show" checked> Show this article on the website</label>
+      <div id="edNote" aria-live="polite"></div>
+      <div class="toolbar"><button class="btn" type="submit">Save and publish</button><button class="btn ghost" type="button" id="cancel">Cancel</button></div>
+    </form>
+  </section>
+</main>
+
+<script src="../assets/common.js"></script>
+<script>
+var pw = '', articles = [], editing = -1;
+function $(id) { return document.getElementById(id); }
+function note(id, kind, text) { $(id).innerHTML = text ? '<div class="note ' + kind + '">' + esc(text) + '</div>' : ''; }
+function api(body) {
+  return fetch('/api/articles', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Admin-Password': pw }, body: JSON.stringify(body) })
+    .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.error || 'Something went wrong'); return d; }); });
+}
+function view(name) { ['login', 'panel', 'editor'].forEach(function (v) { $(v).hidden = v !== name; }); window.scrollTo({ top: 0 }); }
+
+function drawList() {
+  $('alist').innerHTML = articles.map(function (a, i) {
+    return '<div class="aitem"><div><div class="t">' + esc(a.title) + '</div><div style="display:flex;gap:6px;margin-top:4px"><span class="badge">' + esc(a.tag) + '</span>' +
+      (a.show === false ? '<span class="badge off">Hidden</span>' : '<span class="badge">On the website</span>') + '</div></div>' +
+      '<div class="toolbar"><button type="button" class="btn ghost" data-up="' + i + '" aria-label="Move up"' + (i === 0 ? ' disabled' : '') + '>↑</button>' +
+      '<button type="button" class="btn ghost" data-edit="' + i + '">Edit</button><button type="button" class="btn ghost" data-del="' + i + '">Delete</button></div></div>';
+  }).join('') || '<div class="card bg-sky">No articles yet. Tap "New article" to write one.</div>';
+}
+
+function save(msg) {
+  note('panelNote', 'warn', 'Saving…');
+  return api({ action: 'save', articles: articles }).then(function () { note('panelNote', 'ok', msg); drawList(); })
+    .catch(function (e) { note('panelNote', 'err', e.message); });
+}
+
+$('loginForm').addEventListener('submit', function (e) {
+  e.preventDefault(); pw = $('pw').value; note('loginNote', 'warn', 'Checking…');
+  api({ action: 'check' }).then(function (d) {
+    try { sessionStorage.setItem('ecotag-admin', pw); } catch (err) {}
+    note('loginNote', '', '');
+    var list = Array.isArray(d.articles) ? d.articles : STARTER_ARTICLES;
+    articles = list.map(function (a) { return Object.assign({}, a); }); drawList(); view('panel');
+    if (!Array.isArray(d.articles)) note('panelNote', 'warn', 'These are the starter articles. Edit one or add a new one, and the website will start using your list.');
+  }).catch(function (err) { pw = ''; note('loginNote', 'err', err.message === 'Wrong password' ? 'That password is not right. Try again.' : err.message); });
+});
+$('logout').addEventListener('click', function () { pw = ''; try { sessionStorage.removeItem('ecotag-admin'); } catch (e) {} $('pw').value = ''; view('login'); });
+
+$('f-cover').innerHTML = '<option value="">Automatic (matches the article or topic)</option>' +
+  COVER_LIST.map(function (c) { return '<option value="' + c[0] + '">' + esc(c[1]) + '</option>'; }).join('');
+function coverValue() { var u = $('f-coverurl').value.trim(); return u || $('f-cover').value; }
+function previewCover() {
+  var u = $('f-coverurl').value.trim();
+  if (u && !/^https:\/\//i.test(u)) { $('f-preview').removeAttribute('src'); return; }
+  var id = editing >= 0 ? articles[editing].id : '';
+  $('f-preview').src = coverOf({ id: id, tag: $('f-tag').value, cover: coverValue() });
+}
+['f-cover', 'f-coverurl', 'f-tag'].forEach(function (k) { $(k).addEventListener('input', previewCover); $(k).addEventListener('change', previewCover); });
+
+function openEditor(i) {
+  editing = i; var a = i >= 0 ? articles[i] : { title: '', tag: 'Planet', mins: 2, teaser: '', body: '', tip: '', show: true };
+  $('edTitle').textContent = i >= 0 ? 'Edit article' : 'New article';
+  $('f-title').value = a.title; $('f-tag').value = a.tag; $('f-mins').value = a.mins || 2; $('f-teaser').value = a.teaser;
+  $('f-body').value = a.body; $('f-tip').value = a.tip || ''; $('f-show').checked = a.show !== false; note('edNote', '', '');
+  var cv = String(a.cover || ''), isUrl = /^https:\/\//i.test(cv);
+  $('f-cover').value = isUrl ? '' : cv; $('f-coverurl').value = isUrl ? cv : ''; previewCover();
+  view('editor'); $('f-title').focus();
+}
+$('newBtn').addEventListener('click', function () { openEditor(-1); });
+$('cancel').addEventListener('click', function () { view('panel'); });
+
+$('edForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var title = $('f-title').value.trim();
+  var id = editing >= 0 ? articles[editing].id : (title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'post') + '-' + Date.now().toString(36);
+  var a = { id: id, title: title, tag: $('f-tag').value, mins: Math.max(1, Math.min(20, +$('f-mins').value || 2)), teaser: $('f-teaser').value.trim(),
+    body: $('f-body').value.trim(), tip: $('f-tip').value.trim(), cover: coverValue(), show: $('f-show').checked };
+  if (a.cover && /^https?:/i.test(a.cover) && !/^https:\/\/[^\s"'<>]+$/i.test(a.cover)) { note('edNote', 'err', 'The picture address must start with https:// and have no spaces.'); return; }
+  if (!a.title || !a.teaser || !a.body) { note('edNote', 'err', 'Please fill in the title, summary and story.'); return; }
+  if (editing >= 0) articles[editing] = a; else articles.unshift(a);
+  view('panel'); save(editing >= 0 ? 'Saved! Your changes are on the website.' : 'Published! Your new article is on the website.');
+});
+
+document.addEventListener('click', function (e) {
+  var t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.edit) openEditor(+t.dataset.edit);
+  else if (t.dataset.del) { var i = +t.dataset.del; if (window.confirm('Delete "' + articles[i].title + '"? This cannot be undone.')) { articles.splice(i, 1); save('Deleted.'); } }
+  else if (t.dataset.up) { var k = +t.dataset.up; if (k > 0) { var x = articles[k - 1]; articles[k - 1] = articles[k]; articles[k] = x; save('Order saved.'); } }
+});
+
+try { var saved = sessionStorage.getItem('ecotag-admin'); if (saved) { $('pw').value = saved; $('loginForm').requestSubmit(); } } catch (e) {}
+</script>
+</body>
+</html>
