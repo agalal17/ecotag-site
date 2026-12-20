@@ -15,3 +15,4 @@ package.json              tells Netlify which helper to install
 
 Netlify settings: publish directory "site", functions directory "netlify/functions",
 environment variable ADMIN_PASSWORD.
+.
