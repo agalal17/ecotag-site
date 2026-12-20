@@ -1,13 +1,17 @@
-ECO TAG WEBSITE
-===============
+ECO TAG WEBSITE (Netlify)
+=========================
 site/                     the website (the pages people see)
-  index.html              Home page (brands, label, make a tag, game)
+  index.html              Home page (what is Eco Tag, what we check, brands, make your own tag)
   detectives.html         Label Detectives articles
-  team.html               Who we are + contact form
+  articles/               one page per starter article (for Google and AI search)
+  games.html              Planet Games (Wardrobe Rescue, Speed Sort)
+  team.html               Who we are
   admin/index.html        Admin page for writing articles (needs the password)
-  assets/                 colours (style.css), shared menu and starter articles (common.js), brands (home.js)
+  assets/                 colours (style.css), menu and articles (common.js), brands and label (home.js), pictures
+  robots.txt, sitemap.xml, llms.txt   help search engines and AI assistants find the site
 netlify/functions/        the small program that saves articles safely
 netlify.toml              settings for Netlify
 package.json              tells Netlify which helper to install
 
-Follow the "Eco Tag: putting our website online" guide to publish it.
+Netlify settings: publish directory "site", functions directory "netlify/functions",
+environment variable ADMIN_PASSWORD.
