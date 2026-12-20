@@ -136,6 +136,24 @@ function drawCats() {
   }).join('');
 }
 
+/* Eco Tag label, drawn like the printed sample label */
+function ecoLabel(brand, item, lv, small) {
+  var p = pctOf(lv), g = gradeOf(p);
+  return '<div class="elabel">' +
+    '<div class="lh"><span class="lg">Eco<span>Tag</span></span><svg width="44" height="30" viewBox="0 0 120 80" aria-hidden="true"><path d="M32 6 H108 a8 8 0 0 1 8 8 V66 a8 8 0 0 1 -8 8 H32 L6 40 Z" fill="#4cb85c"/><circle cx="25" cy="40" r="6" fill="#fff"/><path d="M54 56 C54 36 68 24 94 24 C94 46 80 58 58 58 Z" fill="#fff"/></svg></div>' +
+    '<div class="who">' + esc(brand) + ' · ' + esc(item) + '</div><div class="ex">Example label</div><hr>' +
+    '<div class="og">OVERALL PLANET GRADE</div>' +
+    '<div class="gs">' + ['A', 'B', 'C', 'D', 'E'].map(function (x) { return '<span class="' + (x === g ? 'on' : '') + '" style="background:' + GC[x][0] + '">' + x + '</span>'; }).join('') + '</div>' +
+    '<div class="sc">Score ' + Math.round(p * 100) + '%</div>' +
+    lv.map(function (l, i) {
+      var v = LV[l].v;
+      return '<div class="r6"><span><b>' + CATS[i].name + '</b><small>' + CATS[i].short + '</small></span><span class="rt"><span class="dots">' +
+        [1, 2, 3].map(function (k) { return '<i class="' + (k <= v ? 'f' : '') + '"></i>'; }).join('') + '</span><span class="pl" style="background:' + LV[l].bg + '">' + LV[l].label + '</span></span></div>';
+    }).join('') +
+    '<div class="ft"><span><i class="f"></i><i class="f"></i><i class="f"></i> Good</span><span><i class="f"></i><i class="f"></i><i></i> Medium</span><span><i class="f"></i><i></i><i></i> High impact</span></div>' +
+    '<div class="url">www.ecotag.org.uk</div></div>';
+}
+
 /* Builder */
 function drawBuilder(bounce) {
   $('builder').innerHTML = state.my.map(function (l, i) {
@@ -147,7 +165,11 @@ function drawBuilder(bounce) {
   $('myMeaning').textContent = GC[g][1];
   $('myBar').style.width = Math.round(p * 100) + '%'; $('myBar').style.background = GC[g][0];
   $('myPct').textContent = 'Score ' + Math.round(p * 100) + '%';
+  $('myLabel').innerHTML = ecoLabel($('myBrand').value.trim() || 'My Brand', $('myItem').value.trim() || 'T-shirt', state.my);
+  if (bounce) { var on = $('myLabel').querySelector('.gs .on'); if (on) on.classList.add('pop'); var h = $('myLabel'); h.classList.remove('jiggle'); void h.offsetWidth; h.classList.add('jiggle'); }
 }
+['myBrand', 'myItem'].forEach(function (k) { $(k).addEventListener('input', function () { drawBuilder(false); }); });
+$('introLabel').innerHTML = ecoLabel('Leafline', 'Organic cotton T-shirt', 'ggmggg'.split(''));
 
 /* Game */
 function drawGame() {
@@ -180,7 +202,7 @@ document.addEventListener('click', function (e) {
   else if (t.dataset.guess) { if (state.guess !== null) return; state.guess = t.dataset.guess; state.played++; if (state.guess === all[state.gi % all.length].grade) state.score++; drawGame(); }
   else if (t.id === 'nextGame') { state.gi++; state.guess = null; drawGame(); }
   else if (t.id === 'sortBtn') { state.sort = state.sort === 'best' ? 'az' : 'best'; t.textContent = 'Sort: ' + (state.sort === 'best' ? 'Best first' : 'A to Z'); drawBrands(); }
-  else if (t.id === 'resetBuild') { state.my = 'mmmmmm'.split(''); drawBuilder(true); }
+  else if (t.id === 'resetBuild') { state.my = 'mmmmmm'.split(''); $('myBrand').value = ''; $('myItem').value = ''; drawBuilder(true); }
   else if (t.id === 'pledgeBtn') { try { var on = localStorage.getItem('ecotag-pledge') === 'yes'; localStorage.setItem('ecotag-pledge', on ? 'no' : 'yes'); } catch (err) {} drawPledge(); }
 });
 $('q').addEventListener('input', function (e) { state.q = e.target.value; drawBrands(); });

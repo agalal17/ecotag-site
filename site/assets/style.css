@@ -185,6 +185,51 @@ h3{font-size:22px}
 @keyframes slideIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
 @media (max-width:900px){.cattiles{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:600px){.hero.compact .inner{padding:36px 20px 84px}.cattile .sh{display:none}.cattile .big{width:54px;height:54px}}
+
+/* "What is Eco Tag?" intro */
+.lead{font-size:20px;line-height:1.6;color:#24415a}
+.steps{list-style:none;margin:4px 0;padding:0;display:grid;gap:12px}
+.steps li{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 0 0 2px var(--line);font-size:17px;line-height:1.5}
+.steps .n{flex:0 0 38px;height:38px;border-radius:50%;background:var(--grass);display:flex;align-items:center;justify-content:center;font-family:Archivo,Arial,sans-serif;font-weight:900;font-size:20px}
+.steps .pillv{display:inline-block;font-size:12px;padding:3px 10px;margin-top:4px}
+
+/* Label "photo": the label hangs on a string over a fabric background */
+.tagshot{position:relative;border-radius:30px;padding:74px 18px 44px;display:flex;justify-content:center;overflow:hidden;
+  background:radial-gradient(circle at 20% 15%,#ffffff 0,#e3f4ff 45%,#cfe8f8 100%);box-shadow:inset 0 0 0 2px var(--line)}
+.tagshot::before{content:"";position:absolute;inset:0;opacity:.35;pointer-events:none;
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.7) 0 2px,transparent 2px 7px),repeating-linear-gradient(-45deg,rgba(18,50,74,.05) 0 2px,transparent 2px 7px)}
+.tagshot::after{content:"";position:absolute;left:50%;top:14px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#b8c7d3;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.shot-note{position:absolute;bottom:12px;right:18px;font-size:13px;font-weight:800;color:var(--muted)}
+.hang{position:relative;transform-origin:50% -50px;animation:swing 6s ease-in-out infinite;width:100%;max-width:360px;z-index:1}
+.hang::before{content:"";position:absolute;left:50%;top:-50px;width:3px;height:66px;margin-left:-1.5px;background:#c49a5a;border-radius:2px}
+.hang.jiggle{animation:jiggle .7s ease-in-out}
+@keyframes swing{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2deg)}}
+@keyframes jiggle{0%{transform:rotate(0)}25%{transform:rotate(4deg)}50%{transform:rotate(-3deg)}75%{transform:rotate(1.5deg)}100%{transform:rotate(0)}}
+.elabel{position:relative;background:#fff;border:3px solid var(--navy);border-radius:16px;padding:30px 18px 12px;font-family:Arial,Helvetica,sans-serif;color:var(--navy);text-align:left;
+  box-shadow:0 22px 40px rgba(18,50,74,.25),0 4px 8px rgba(18,50,74,.12)}
+.elabel::before{content:"";position:absolute;left:50%;top:9px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#cfe8f8;box-shadow:inset 0 0 0 2px var(--navy)}
+.elabel .lh{display:flex;justify-content:space-between;align-items:center}
+.elabel .lg{font-weight:900;font-size:30px;letter-spacing:-1px}.elabel .lg span{color:#2f9e4f}
+.elabel .who{font-weight:800;font-size:15px;margin-top:4px;word-break:break-word}
+.elabel .ex{font-size:12px;color:#3d5a70}
+.elabel hr{border:0;border-top:4px solid var(--navy);margin:10px 0}
+.elabel .og{font-size:11px;font-weight:900;letter-spacing:1px;margin-bottom:6px}
+.elabel .gs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.elabel .gs span{height:34px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;opacity:.3;transition:opacity .3s,transform .3s}
+.elabel .gs span.on{opacity:1;box-shadow:inset 0 0 0 3px var(--navy);transform:scale(1.1);font-size:22px}
+.elabel .sc{text-align:right;font-size:12px;margin:5px 0 4px}
+.elabel .r6{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #dfe8ef;padding:7px 0}
+.elabel .r6 b{display:block;font-size:14px}.elabel .r6 small{font-size:11px;color:#3d5a70}
+.elabel .rt{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0}
+.elabel i{display:inline-block;width:11px;height:11px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--navy);margin-left:2px}
+.elabel i.f{background:var(--navy)}
+.elabel .pl{font-size:10px;font-weight:900;border-radius:999px;padding:2px 8px}
+.elabel .ft{display:flex;flex-wrap:wrap;gap:4px 10px;border-top:4px solid var(--navy);margin-top:4px;padding-top:7px;font-size:10px;font-weight:700}
+.elabel .ft i{width:7px;height:7px;box-shadow:inset 0 0 0 1.5px var(--navy);margin:0}
+.elabel .url{font-size:10px;font-weight:900;margin-top:4px}
+@media (max-width:600px){.tagshot{padding:66px 14px 40px}.hang{width:94%}.lead{font-size:18px}}
+#about{padding-top:40px}
+
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
 @media (max-width:600px){.hero .inner{padding:60px 20px 110px}.nav{gap:4px 14px}.label{padding:14px}}
 
@@ -199,3 +244,14 @@ h3{font-size:22px}
 .dyk-count{font-size:13px;font-weight:800;color:var(--muted)}
 .dyk-open{position:fixed;right:20px;bottom:20px;z-index:50;cursor:pointer;border:0;border-radius:999px;padding:12px 18px 12px 12px;display:flex;align-items:center;gap:10px;font-weight:900;font-size:16px;background:var(--sun);color:var(--navy);box-shadow:0 10px 24px rgba(18,50,74,.2);animation:pop .45s cubic-bezier(.2,.7,.2,1) both}
 @media (max-width:600px){.dyk{right:16px;bottom:16px;padding:14px 16px}.dyk-fact{font-size:16px}.dyk-open{right:16px;bottom:16px}}
+
+/* Questions people ask (home page) */
+.faq{display:grid;gap:10px}
+.faq details{background:#fff;border-radius:20px;box-shadow:0 0 0 2px var(--line);padding:0 22px;transition:box-shadow .2s}
+.faq details[open]{box-shadow:0 0 0 3px var(--grass)}
+.faq summary{cursor:pointer;font-weight:900;font-size:19px;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;line-height:1;color:#2f7d3a;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 18px;font-size:17px;line-height:1.6;color:#24415a}
+.art-body p{margin:0 0 16px}

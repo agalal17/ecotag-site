@@ -1,0 +1,55 @@
+# Eco Tag
+
+> Eco Tag is a traffic-light sustainability label for clothes, like the nutrition labels on food. It was created by a team of four Year 5 pupils in the UK as a school project to tackle the environmental impact of fast fashion. Website: https://www.ecotag.org.uk
+
+## What the label checks
+Each item of clothing is rated on 6 things, each as GOOD, MEDIUM or HIGH IMPACT:
+- Carbon: pollution that warms the planet, from making and shipping the clothes
+- Water: water used to grow fibres like cotton and to dye fabric
+- Chemicals: dyes and treatments, and whether harmful chemicals are controlled
+- Labour: whether the people who make the clothes are paid fairly and work safely
+- Durability: how long the item stays in good condition
+- Recyclable: what happens at the end, such as take-back or recycling schemes
+
+## How the grade works
+GOOD = 3 points, MEDIUM = 2, HIGH IMPACT = 1. Carbon and water count for 20% each; the other four count for 15% each. Overall grade: A (90%+, best for the planet), B (75%+), C (60%+), D (45%+), E (below 45%, worst for the planet).
+
+## The campaign
+The team asks fashion companies to use Eco Tag voluntarily now, and has written to the Prime Minister, local MPs and UK retailers asking for clothing eco labels to become law. All brands shown on the website are made up, as examples only.
+
+## Pages
+- [Home: what we check, example brands, make your own Eco Tag](https://www.ecotag.org.uk/)
+- [Label Detectives: kids' articles about fast fashion](https://www.ecotag.org.uk/detectives.html)
+- [Planet Games: Wardrobe Rescue and Speed Sort](https://www.ecotag.org.uk/games.html)
+- [Who we are](https://www.ecotag.org.uk/team.html)
+
+## Articles
+- [What is fast fashion?](https://www.ecotag.org.uk/articles/fast-fashion.html): Cheap clothes, new styles every week. What is the real cost?
+- [The thirsty T-shirt](https://www.ecotag.org.uk/articles/thirsty-tshirt.html): Why one cotton T-shirt can drink so much water.
+- [Tiny plastics in the wash](https://www.ecotag.org.uk/articles/tiny-plastics.html): Your fleece might be shedding plastic every time you wash it.
+- [Who made my clothes?](https://www.ecotag.org.uk/articles/who-made.html): Every piece of clothing was made by real people. Here is their story.
+- [5 ways kids can help](https://www.ecotag.org.uk/articles/kids-help.html): Easy things you can start doing today.
+- [Why clothes need a label](https://www.ecotag.org.uk/articles/why-label.html): Food has labels. Why don’t our clothes?
+
+## Frequently asked questions
+### What is Eco Tag?
+Eco Tag is a traffic-light label for clothes, like the labels on food. It rates each item on 6 things: carbon, water, chemicals, labour (how workers are treated), durability and whether it can be recycled. Together they give one overall grade from A (best for the planet) to E (worst for the planet).
+
+### Who created Eco Tag?
+Eco Tag was created by a team of four Year 5 pupils in the UK as a school project about the environmental impact of fast fashion. Parents and teachers helped, and the team built this website with the help of AI tools.
+
+### How is the Eco Tag grade worked out?
+Each of the 6 lines gets one of 3 ratings: GOOD (3 points), MEDIUM (2 points) or HIGH IMPACT (1 point). Carbon and water each count for 20% of the score and the other four count for 15% each. A score of 90% or more is an A, 75% a B, 60% a C, 45% a D, and anything lower is an E.
+
+### Why do clothes need an eco label?
+Fast fashion makes clothes very quickly and cheaply, so people buy more and wear them less. Making clothes uses lots of water, energy and chemicals, and many garment workers are paid very little. A simple label helps shoppers see the difference before they buy.
+
+### Are the brands on the website real?
+No. All the brands and scores on this website are made up, to show how Eco Tag would work. They are examples only.
+
+### Is Eco Tag the law?
+Not yet. The team is asking fashion companies to use Eco Tag voluntarily and has written to the Prime Minister, local MPs and UK retailers asking for clothes labels like this to become law.
+
+### How can kids help stop fast fashion?
+Buy less, wear clothes for longer, repair small holes, swap or donate clothes you have grown out of, and recycle clothes that are worn out instead of putting them in the bin.
+
